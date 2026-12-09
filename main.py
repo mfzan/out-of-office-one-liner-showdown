@@ -17,6 +17,9 @@ LINE = (
 
 
 def main() -> None:
+    # The gate allows 1 to 120 characters: fail loudly here rather than
+    # shipping a line the scorer would refuse.
+    assert 1 <= len(LINE) <= 120, f"line is {len(LINE)} chars, gate allows 1-120"
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     # No trailing newline: the gate counts characters, so the file holds
